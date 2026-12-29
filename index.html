@@ -819,7 +819,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
 
-        if (Array.isArray(data.students) && data.students.length > 0) {
+        if (Array.isArray(data.students)) {
           appData.students = data.students.map(s => ({
             username: String(s.username || '').trim(),
             password: String(s.password || '').trim(),
@@ -828,7 +828,7 @@
           })).filter(s => s.username && s.name);
         }
 
-        if (Array.isArray(data.questions) && data.questions.length > 0) {
+        if (Array.isArray(data.questions)) {
           appData.questions = data.questions.map((q, idx) => ({
             id: q.id || `srv_${idx}_${Date.now()}`,
             mapel: String(q.mapel || '').trim(),
