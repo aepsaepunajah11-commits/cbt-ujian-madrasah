@@ -5,50 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UJIAN MADRASAH TAHUN 2026/2027 - CBT Server</title>
 
-  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Mammoth.js CDN untuk Import Word (.docx) -->
   <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
-
-  <!-- QRCode.js CDN untuk membuat QR Code Link Ujian -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    /* Custom scrollbar halus */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    body { font-family: 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- TOAST / NOTIFIKASI -->
   <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- MODAL KONFIRMASI / QR CODE -->
   <div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[90] hidden items-center justify-center p-4">
     <div id="modal-box" class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden transform transition-all">
       <div id="modal-header" class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -62,11 +39,8 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       VIEW 1: HALAMAN LOGIN (SISWA & ADMIN)
-       ========================================================= -->
+  <!-- VIEW 1: LOGIN -->
   <div id="view-login" class="flex-1 flex flex-col">
-    <!-- Top Bar Sederhana -->
     <header class="bg-emerald-800 text-white shadow-sm">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -78,18 +52,14 @@
             <div id="header-school-name" class="text-xs text-emerald-200 truncate">MTsS Al Ikhlas • CBT Server Terpadu</div>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="sync-status-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-white/10 px-2.5 py-1 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-amber-300"></span> Mode Lokal
-          </span>
-        </div>
+        <span id="sync-status-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-white/10 px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-amber-300"></span> Mode Lokal
+        </span>
       </div>
     </header>
 
-    <!-- Konten Utama Login -->
     <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
       <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
-        <!-- Banner Judul -->
         <div class="bg-gradient-to-br from-emerald-700 to-teal-800 px-6 py-7 text-center text-white relative">
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">UJIAN MADRASAH</h1>
           <p class="text-emerald-100 text-xs sm:text-sm font-medium mt-1">TAHUN PELAJARAN 2026/2027</p>
@@ -99,7 +69,6 @@
           </div>
         </div>
 
-        <!-- Switch Tab Siswa / Admin -->
         <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
           <button type="button" id="tab-btn-student" onclick="switchLoginTab('student')" class="py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-600 bg-white flex items-center justify-center gap-1.5">
             <i data-lucide="user" class="w-4 h-4"></i> Login Siswa
@@ -109,7 +78,6 @@
           </button>
         </div>
 
-        <!-- FORM LOGIN SISWA -->
         <form id="form-login-student" onsubmit="handleStudentLogin(event)" class="p-6 space-y-4">
           <div>
             <div class="flex items-center justify-between mb-1.5">
@@ -120,22 +88,22 @@
             </div>
             <div class="relative mb-2">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-              <input id="login-student-search" type="text" oninput="populateStudentDropdown(this.value)" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+              <input id="login-student-search" type="text" oninput="populateStudentDropdown(this.value)" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" />
             </div>
-            <select id="login-student-select" onchange="autoFillStudentUsername(this.value)" class="w-full px-3 py-2.5 text-sm font-medium border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+            <select id="login-student-select" onchange="autoFillStudentUsername(this.value)" class="w-full px-3 py-2.5 text-sm font-medium border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
               <option value="">-- Memuat daftar siswa... --</option>
             </select>
           </div>
 
           <div>
             <label for="login-student-username" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Username</label>
-            <input id="login-student-username" type="text" required placeholder="Otomatis terisi saat nama dipilih" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+            <input id="login-student-username" type="text" required placeholder="Otomatis terisi saat nama dipilih" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
 
           <div>
             <label for="login-student-password" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
             <div class="relative">
-              <input id="login-student-password" type="password" required placeholder="Masukkan password" class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+              <input id="login-student-password" type="password" required placeholder="Masukkan password" class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" />
               <button type="button" onclick="togglePasswordVisibility('login-student-password', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 p-0.5">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
@@ -144,38 +112,31 @@
 
           <div>
             <label for="login-student-mapel" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Pilih Mata Pelajaran</label>
-            <select id="login-student-mapel" required class="w-full px-3.5 py-2.5 text-sm font-medium border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+            <select id="login-student-mapel" required class="w-full px-3.5 py-2.5 text-sm font-medium border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
               <option value="">-- Pilih Mata Pelajaran --</option>
             </select>
           </div>
 
-          <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+          <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
             <i data-lucide="log-in" class="w-4 h-4"></i> Masuk & Mulai Ujian
           </button>
-
-          <p class="text-[11px] text-center text-slate-400 pt-1">
-            Contoh akun demo: <span class="font-semibold text-slate-600">ahmad / 123</span> • <span class="font-semibold text-slate-600">siti / 123</span> • <span class="font-semibold text-slate-600">budi / 123</span>
-          </p>
         </form>
 
-        <!-- FORM LOGIN ADMIN -->
         <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4 hidden">
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800 flex items-start gap-2">
             <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
-            <div>Masuk ke panel administrator untuk mengelola data siswa, bank soal, import Word (`.docx`), link ujian, dan rekap nilai.</div>
+            <div>Masuk ke panel administrator untuk mengelola data siswa, bank soal bergambar, import Word (`.docx`), link ujian, dan rekap nilai.</div>
           </div>
-
           <div>
             <label for="login-admin-password" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Password Admin</label>
             <div class="relative">
-              <input id="login-admin-password" type="password" required placeholder="Password default: admin123" class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+              <input id="login-admin-password" type="password" required placeholder="Password default: admin123" class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" />
               <button type="button" onclick="togglePasswordVisibility('login-admin-password', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 p-0.5">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
-
-          <button type="submit" class="w-full py-3 bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <button type="submit" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
             <i data-lucide="shield" class="w-4 h-4"></i> Masuk Panel Admin
           </button>
         </form>
@@ -187,11 +148,8 @@
     </footer>
   </div>
 
-  <!-- =========================================================
-       VIEW 2: HALAMAN UJIAN SISWA
-       ========================================================= -->
+  <!-- VIEW 2: UJIAN SISWA -->
   <div id="view-exam" class="hidden flex-1 flex flex-col min-h-screen bg-slate-100">
-    <!-- Header Sticky Ujian -->
     <header class="sticky top-0 z-40 bg-emerald-800 text-white shadow-md">
       <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="min-w-0">
@@ -210,15 +168,12 @@
           </button>
         </div>
       </div>
-      <!-- Progress bar -->
       <div class="w-full h-1 bg-emerald-950/40">
         <div id="exam-progress-bar" class="h-full bg-amber-300 transition-all duration-300" style="width: 0%;"></div>
       </div>
     </header>
 
-    <!-- Konten Ujian -->
     <main class="flex-1 max-w-5xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
-      <!-- Area Soal -->
       <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-5">
           <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg text-xs font-bold">
@@ -229,13 +184,14 @@
           </span>
         </div>
 
-        <div id="exam-q-text" class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed mb-6 whitespace-pre-line">
+        <div id="exam-q-text" class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed mb-4 whitespace-pre-line">
           Memuat pertanyaan...
         </div>
 
+        <img id="exam-q-image" alt="Gambar soal" class="hidden max-h-72 w-auto rounded-xl border border-slate-200 mb-6 object-contain bg-slate-50" />
+
         <div id="exam-options" class="space-y-3"></div>
 
-        <!-- Navigasi Soal -->
         <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
           <button type="button" id="btn-prev-q" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
             <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
@@ -246,7 +202,6 @@
         </div>
       </div>
 
-      <!-- Grid Nomor Soal -->
       <aside class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-600">Navigasi Soal</h3>
@@ -261,9 +216,7 @@
     </main>
   </div>
 
-  <!-- =========================================================
-       VIEW 3: HASIL UJIAN SISWA
-       ========================================================= -->
+  <!-- VIEW 3: HASIL -->
   <div id="view-result" class="hidden flex-1 flex items-center justify-center p-4 bg-slate-100 min-h-screen">
     <div class="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden text-center">
       <div class="bg-gradient-to-br from-emerald-600 to-teal-700 px-6 py-8 text-white">
@@ -300,11 +253,8 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       VIEW 4: PANEL ADMIN SERVER
-       ========================================================= -->
+  <!-- VIEW 4: ADMIN -->
   <div id="view-admin" class="hidden flex-1 flex flex-col min-h-screen bg-slate-100">
-    <!-- Top Header Admin -->
     <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -320,7 +270,6 @@
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar
         </button>
       </div>
-      <!-- Navigasi Tab Admin -->
       <div class="bg-slate-800 border-t border-slate-700">
         <div class="max-w-7xl mx-auto px-2 sm:px-4 flex overflow-x-auto gap-1 py-1.5">
           <button type="button" data-admin-tab="students" onclick="switchAdminTab('students')" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-emerald-600 text-white">
@@ -342,9 +291,7 @@
       </div>
     </header>
 
-    <!-- Konten Tab Admin -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 space-y-4">
-      <!-- Ringkasan Statistik -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="text-xs font-semibold text-slate-500">Total Siswa</div>
@@ -364,10 +311,9 @@
         </div>
       </div>
 
-      <!-- TAB A: DATA SISWA -->
+      <!-- TAB A: SISWA -->
       <section id="admin-tab-students" class="space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Tambah Siswa Manual -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
               <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600"></i> Tambah Siswa Manual
@@ -383,14 +329,13 @@
             </form>
           </div>
 
-          <!-- Import Massal CSV -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <h3 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-2">
                 <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i> Import Data Siswa dari CSV
               </h3>
               <p class="text-xs text-slate-500 mb-3">
-                Format baris CSV: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">nama,kelas,username,password</code> (pisahkan dengan koma atau titik koma).
+                Format baris CSV: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">nama,kelas,username,password</code>.
               </p>
               <input id="csv-student-file" type="file" accept=".csv,.txt" onchange="handleImportStudentsCSV(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" />
             </div>
@@ -402,7 +347,6 @@
           </div>
         </div>
 
-        <!-- Tabel Daftar Siswa -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-bold text-slate-800 text-sm">Daftar Siswa Terdaftar</h3>
@@ -428,7 +372,6 @@
 
       <!-- TAB B: MAPEL & BANK SOAL -->
       <section id="admin-tab-questions" class="hidden space-y-4">
-        <!-- Kelola Mapel -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="flex-1">
@@ -443,7 +386,7 @@
             <form onsubmit="handleAddSubject(event)" class="flex flex-wrap sm:flex-nowrap gap-2 items-end">
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Mapel Baru</label>
-                <input id="new-mapel-name" type="text" required placeholder="cth: Fikih" class="px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 w-36 sm:w-44" />
+                <input id="new-mapel-name" type="text" required placeholder="cth: IPS" class="px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 w-36 sm:w-44" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Durasi (mnt)</label>
@@ -457,13 +400,23 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Tambah Soal Manual -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
-              <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-600"></i> Tambah Soal Pilihan Ganda Manual
+              <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-600"></i> Tambah Soal Pilihan Ganda Manual (Dukung Gambar)
             </h3>
             <form onsubmit="handleAddQuestion(event)" class="space-y-3">
               <textarea id="q-text" rows="2" required placeholder="Tulis pertanyaan di sini..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="q-image-url" type="text" placeholder="URL Gambar (opsional, mis: assets/soal/ips-11.png)" class="px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500" />
+                <input id="q-image-file" type="file" accept="image/*" onchange="handleQuestionImageFile(event)" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:font-bold file:bg-emerald-50 file:text-emerald-700 cursor-pointer" />
+              </div>
+              <input id="q-image-data" type="hidden" />
+              <div id="q-image-preview-wrap" class="hidden items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-2">
+                <img id="q-image-preview" alt="Pratinjau gambar" class="h-14 w-auto rounded-lg object-contain" />
+                <button type="button" onclick="clearQuestionImage()" class="text-xs font-bold text-rose-600 hover:underline">Hapus Gambar</button>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input id="q-optA" type="text" required placeholder="Pilihan A" class="px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500" />
                 <input id="q-optB" type="text" required placeholder="Pilihan B" class="px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500" />
@@ -487,7 +440,6 @@
             </form>
           </div>
 
-          <!-- Import Soal dari Word (.docx) -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
@@ -499,7 +451,7 @@
             </div>
             <input id="docx-file-input" type="file" accept=".docx" onchange="handleWordUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" />
             <p class="text-[11px] text-slate-500">
-              Unggah file `.docx` atau tempel teks soal di bawah (format: nomor soal, opsi A./B./C./D., dan baris <b>Kunci: A</b>).
+              Unggah file `.docx` atau tempel teks soal di bawah. Gambar di dalam `.docx` sebaiknya diunggah terpisah lalu ditambahkan URL-nya di form manual.
             </p>
             <textarea id="word-import-textarea" rows="5" placeholder="1. Ibukota Indonesia adalah...&#10;A. Jakarta&#10;B. Bandung&#10;C. Surabaya&#10;D. Medan&#10;Kunci: A" class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50"></textarea>
             <button type="button" onclick="processWordTextImport()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition flex items-center justify-center gap-1.5">
@@ -508,7 +460,6 @@
           </div>
         </div>
 
-        <!-- Daftar & Pratinjau Soal -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-100 flex items-center justify-between">
             <h3 class="font-bold text-slate-800 text-sm">
@@ -520,7 +471,7 @@
         </div>
       </section>
 
-      <!-- TAB C: BAGIKAN LINK UJIAN -->
+      <!-- TAB C: LINK -->
       <section id="admin-tab-links" class="hidden space-y-4">
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm text-emerald-900">
           Bagikan link khusus tiap mata pelajaran di bawah ini ke grup WhatsApp siswa. Saat siswa membuka link tersebut, mata pelajaran akan otomatis terpilih!
@@ -528,7 +479,7 @@
         <div id="admin-links-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TAB D: REKAP NILAI -->
+      <!-- TAB D: NILAI -->
       <section id="admin-tab-scores" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
@@ -564,16 +515,15 @@
         </div>
       </section>
 
-      <!-- TAB E: PENGATURAN SERVER -->
+      <!-- TAB E: PENGATURAN -->
       <section id="admin-tab-settings" class="hidden space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Koneksi Google Apps Script -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
             <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
               <i data-lucide="cloud" class="w-4 h-4 text-emerald-600"></i> Koneksi Google Apps Script (Google Sheets)
             </h3>
             <p class="text-xs text-slate-500">
-              Tempel URL Web App Google Apps Script yang berakhiran <code class="bg-slate-100 px-1 rounded">/exec</code> agar data siswa, bank soal, dan nilai otomatis tersinkronisasi lintas HP dan laptop.
+              Tempel URL Web App Google Apps Script yang berakhiran <code class="bg-slate-100 px-1 rounded">/exec</code>.
             </p>
             <input id="setting-gas-url" type="url" placeholder="https://script.google.com/macros/s/XXXX/exec" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500" />
             <div class="flex flex-wrap gap-2">
@@ -586,7 +536,6 @@
             </div>
           </div>
 
-          <!-- Pengaturan Madrasah & Admin -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
             <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
               <i data-lucide="building-2" class="w-4 h-4 text-emerald-600"></i> Pengaturan Madrasah & Keamanan
@@ -613,13 +562,7 @@
     </main>
   </div>
 
-  <!-- =========================================================
-       JAVASCRIPT UTAMA (BERSIH, TERSTRUKTUR & AMAN)
-       ========================================================= -->
   <script>
-    // ---------------------------------------------------------
-    // 1. STATE & DATA DEFAULT DEMO
-    // ---------------------------------------------------------
     const STORAGE_KEY = 'cbt_madrasah_2026_v1';
 
     const DEFAULT_DATA = {
@@ -628,19 +571,18 @@
         adminPassword: 'admin123',
         gasUrl: 'https://script.google.com/macros/s/AKfycbwNX9KwI8MOhzGZufz_7P04wcDxWweDYeCRLIT4KPtDf_56ZjxQe5Z0AMMTr2cjDfo/exec'
       },
-      students: [
-       
-      
-      ],
+      students: [],
       subjects: [
         { name: 'Bahasa Indonesia', duration: 60 },
-        { name: 'Matematika', duration: 60 }
+        { name: 'Matematika', duration: 60 },
+        { name: 'IPS', duration: 60 }
       ],
       questions: [
         {
           id: 'q1',
           mapel: 'Bahasa Indonesia',
           question: 'Ide pokok dari sebuah paragraf disebut juga dengan...',
+          image: '',
           optA: 'Gagasan utama',
           optB: 'Kalimat penjelas',
           optC: 'Kesimpulan akhir',
@@ -651,6 +593,7 @@
           id: 'q2',
           mapel: 'Bahasa Indonesia',
           question: 'Sinonim dari kata "cerdas" adalah...',
+          image: '',
           optA: 'Malas',
           optB: 'Pandai',
           optC: 'Lemah',
@@ -661,6 +604,7 @@
           id: 'q3',
           mapel: 'Matematika',
           question: 'Hasil dari 15 + 27 × 2 adalah...',
+          image: '',
           optA: '84',
           optB: '69',
           optC: '54',
@@ -671,10 +615,22 @@
           id: 'q4',
           mapel: 'Matematika',
           question: 'Luas persegi dengan panjang sisi 8 cm adalah...',
+          image: '',
           optA: '32 cm²',
           optB: '48 cm²',
           optC: '64 cm²',
           optD: '16 cm²',
+          answer: 'C'
+        },
+        {
+          id: 'q_ips_11',
+          mapel: 'IPS',
+          question: 'Perhatikan gambar ilustrasi pembayaran pajak di loket kasir ("Orang Bijak Taat Pajak"). Berdasarkan gambar tersebut, beberapa orang sedang melakukan pembayaran pajak. Dilihat dari fungsi uang, fungsi uang tersebut adalah sebagai ....',
+          image: '',
+          optA: 'Fungsi Asli',
+          optB: 'Fungsi Turunan',
+          optC: 'Alat Tukar',
+          optD: 'Alat Satuan Hitung',
           answer: 'C'
         }
       ],
@@ -685,7 +641,6 @@
     let targetMapelParam = new URLSearchParams(window.location.search).get('mapel') || '';
     let activeAdminMapel = appData.subjects[0] ? appData.subjects[0].name : '';
 
-    // State sesi ujian
     let examState = {
       isPreview: false,
       student: null,
@@ -697,9 +652,6 @@
       timerId: null
     };
 
-    // ---------------------------------------------------------
-    // 2. PENYIMPANAN LOKAL & HELPER UI
-    // ---------------------------------------------------------
     function loadLocalData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -777,27 +729,23 @@
         .replace(/'/g, '&#039;');
     }
 
-    // ---------------------------------------------------------
-    // 3. SINKRONISASI GOOGLE APPS SCRIPT
-    // ---------------------------------------------------------
+    function isSafeImageSrc(src) {
+      const s = String(src || '').trim();
+      return /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(s) ||
+        /^https?:\/\//i.test(s) ||
+        /^(?:\.\/|\/)?[a-zA-Z0-9_\-./]+\.(?:png|jpe?g|webp|gif)$/i.test(s);
+    }
+
     function updateServerBadges() {
       const gasUrl = (appData.settings.gasUrl || '').trim();
       const badgeLogin = document.getElementById('sync-status-badge');
       const badgeAdmin = document.getElementById('admin-server-badge');
       if (gasUrl) {
-        if (badgeLogin) {
-          badgeLogin.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Terhubung Google Sheets`;
-        }
-        if (badgeAdmin) {
-          badgeAdmin.textContent = 'Mode Penyimpanan: Google Sheets + Lokal';
-        }
+        if (badgeLogin) badgeLogin.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Terhubung Google Sheets`;
+        if (badgeAdmin) badgeAdmin.textContent = 'Mode Penyimpanan: Google Sheets + Lokal';
       } else {
-        if (badgeLogin) {
-          badgeLogin.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300"></span> Mode Lokal`;
-        }
-        if (badgeAdmin) {
-          badgeAdmin.textContent = 'Mode Penyimpanan: Lokal (localStorage)';
-        }
+        if (badgeLogin) badgeLogin.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300"></span> Mode Lokal`;
+        if (badgeAdmin) badgeAdmin.textContent = 'Mode Penyimpanan: Lokal (localStorage)';
       }
       const schoolEl = document.getElementById('header-school-name');
       if (schoolEl) schoolEl.textContent = appData.settings.schoolName;
@@ -829,6 +777,7 @@
             id: q.id || `srv_${idx}_${Date.now()}`,
             mapel: String(q.mapel || '').trim(),
             question: String(q.question || '').trim(),
+            image: String(q.image || q.imageUrl || '').trim(),
             optA: String(q.optA || '').trim(),
             optB: String(q.optB || '').trim(),
             optC: String(q.optC || '').trim(),
@@ -836,7 +785,6 @@
             answer: String(q.answer || 'A').trim().toUpperCase()
           })).filter(q => q.mapel && q.question);
 
-          // Pastikan semua mapel dari server terdaftar di subjects
           const mapelNames = [...new Set(appData.questions.map(q => q.mapel))];
           mapelNames.forEach(m => {
             if (!appData.subjects.some(sub => sub.name.toLowerCase() === m.toLowerCase())) {
@@ -884,15 +832,11 @@
       }
     }
 
-    // ---------------------------------------------------------
-    // 4. INISIALISASI & LOGIN
-    // ---------------------------------------------------------
     function initApp() {
       lucide.createIcons();
       updateServerBadges();
       refreshAllUI();
 
-      // Cek parameter URL ?mapel=
       if (targetMapelParam) {
         const badge = document.getElementById('target-mapel-badge');
         const txt = document.getElementById('target-mapel-text');
@@ -903,7 +847,6 @@
         if (found) mapelSelect.value = found.value;
       }
 
-      // Sinkronisasi otomatis di latar belakang jika URL Apps Script ada
       if (appData.settings.gasUrl) {
         syncFromServer(false);
       }
@@ -960,9 +903,7 @@
 
     function autoFillStudentUsername(username) {
       document.getElementById('login-student-username').value = username || '';
-      if (username) {
-        document.getElementById('login-student-password').focus();
-      }
+      if (username) document.getElementById('login-student-password').focus();
     }
 
     function handleStudentLogin(e) {
@@ -1014,9 +955,6 @@
       refreshAllUI();
     }
 
-    // ---------------------------------------------------------
-    // 5. UJIAN SISWA (ACAK SOAL, TIMER, PENILAIAN)
-    // ---------------------------------------------------------
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1083,6 +1021,15 @@
       document.getElementById('exam-q-total').textContent = total;
       document.getElementById('exam-q-text').textContent = q.question;
 
+      const imgEl = document.getElementById('exam-q-image');
+      if (q.image && isSafeImageSrc(q.image)) {
+        imgEl.src = q.image;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+      }
+
       const options = [
         { key: 'A', text: q.optA },
         { key: 'B', text: q.optB },
@@ -1118,7 +1065,6 @@
         nextBtn.onclick = nextQuestion;
       }
 
-      // Render grid nomor soal
       const answeredCount = Object.keys(examState.answers).length;
       document.getElementById('exam-answered-count').textContent = `${answeredCount}/${total} dijawab`;
       document.getElementById('exam-progress-bar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
@@ -1186,9 +1132,7 @@
       const total = examState.questions.length;
       let correct = 0;
       examState.questions.forEach(q => {
-        if ((examState.answers[q.id] || '').toUpperCase() === (q.answer || '').toUpperCase()) {
-          correct++;
-        }
+        if ((examState.answers[q.id] || '').toUpperCase() === (q.answer || '').toUpperCase()) correct++;
       });
       const wrong = total - correct;
       const score = total > 0 ? Math.round((correct / total) * 100) : 0;
@@ -1225,17 +1169,11 @@
 
     function exitResult() {
       document.getElementById('view-result').classList.add('hidden');
-      if (examState.isPreview) {
-        document.getElementById('view-admin').classList.remove('hidden');
-      } else {
-        document.getElementById('view-login').classList.remove('hidden');
-      }
+      if (examState.isPreview) document.getElementById('view-admin').classList.remove('hidden');
+      else document.getElementById('view-login').classList.remove('hidden');
       refreshAllUI();
     }
 
-    // ---------------------------------------------------------
-    // 6. PANEL ADMIN: TAB, SISWA, MAPEL, SOAL, WORD IMPORT
-    // ---------------------------------------------------------
     function switchAdminTab(tab) {
       ['students', 'questions', 'links', 'scores', 'settings'].forEach(t => {
         document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
@@ -1260,7 +1198,6 @@
     function refreshAllUI() {
       populateStudentDropdown(document.getElementById('login-student-search')?.value || '');
 
-      // Dropdown mapel di halaman login
       const loginMapelSel = document.getElementById('login-student-mapel');
       if (loginMapelSel) {
         const prev = loginMapelSel.value || targetMapelParam;
@@ -1272,13 +1209,11 @@
         }
       }
 
-      // Statistik Admin
       document.getElementById('stat-students').textContent = appData.students.length;
       document.getElementById('stat-subjects').textContent = appData.subjects.length;
       document.getElementById('stat-questions').textContent = appData.questions.length;
       document.getElementById('stat-scores').textContent = appData.scores.length;
 
-      // Dropdown mapel di admin
       const adminMapelSel = document.getElementById('admin-mapel-select');
       if (adminMapelSel) {
         if (!activeAdminMapel && appData.subjects.length > 0) activeAdminMapel = appData.subjects[0].name;
@@ -1288,7 +1223,6 @@
         adminMapelSel.value = activeAdminMapel;
       }
 
-      // Filter mapel di rekap nilai
       const scoreFilter = document.getElementById('score-filter-mapel');
       if (scoreFilter) {
         const prevScoreFilter = scoreFilter.value;
@@ -1305,7 +1239,6 @@
       lucide.createIcons();
     }
 
-    // --- SISWA ---
     function handleAddStudent(e) {
       e.preventDefault();
       const name = document.getElementById('stu-name').value.trim();
@@ -1373,7 +1306,7 @@
         lines.forEach((line, idx) => {
           const cols = line.split(/[,;]/).map(c => c.trim().replace(/^"|"$/g, ''));
           if (cols.length < 4) return;
-          if (idx === 0 && cols[0].toLowerCase().includes('nama')) return; // lewati header
+          if (idx === 0 && cols[0].toLowerCase().includes('nama')) return;
           const [name, className, username, password] = cols;
           if (name && username && !appData.students.some(s => s.username.toLowerCase() === username.toLowerCase())) {
             const stu = { name, className, username, password };
@@ -1395,7 +1328,6 @@
       downloadFile('template_siswa_cbt.csv', csv, 'text/csv;charset=utf-8;');
     }
 
-    // --- MAPEL & SOAL ---
     function onAdminMapelChange(mapelName) {
       activeAdminMapel = mapelName;
       renderAdminQuestions();
@@ -1418,16 +1350,56 @@
       showToast(`Mapel "${name}" ditambahkan.`, 'success');
     }
 
+    function handleQuestionImageFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('q-image-data').value = dataUrl;
+          document.getElementById('q-image-preview').src = dataUrl;
+          document.getElementById('q-image-preview-wrap').classList.remove('hidden');
+          document.getElementById('q-image-preview-wrap').classList.add('flex');
+          showToast('Gambar soal siap dilampirkan.', 'info');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearQuestionImage() {
+      document.getElementById('q-image-url').value = '';
+      document.getElementById('q-image-file').value = '';
+      document.getElementById('q-image-data').value = '';
+      document.getElementById('q-image-preview').removeAttribute('src');
+      const wrap = document.getElementById('q-image-preview-wrap');
+      wrap.classList.add('hidden');
+      wrap.classList.remove('flex');
+    }
+
     function handleAddQuestion(e) {
       e.preventDefault();
       if (!activeAdminMapel) {
         showToast('Pilih atau tambahkan mata pelajaran terlebih dahulu.', 'error');
         return;
       }
+      const urlImg = document.getElementById('q-image-url').value.trim();
+      const uploadedImg = document.getElementById('q-image-data').value.trim();
+      const image = urlImg || uploadedImg || '';
+
       const q = {
         id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         mapel: activeAdminMapel,
         question: document.getElementById('q-text').value.trim(),
+        image,
         optA: document.getElementById('q-optA').value.trim(),
         optB: document.getElementById('q-optB').value.trim(),
         optC: document.getElementById('q-optC').value.trim(),
@@ -1438,6 +1410,7 @@
       saveLocalData();
       postToGas({ action: 'addQuestion', ...q });
       e.target.reset();
+      clearQuestionImage();
       refreshAllUI();
       showToast('Soal berhasil disimpan ke bank soal.', 'success');
     }
@@ -1471,6 +1444,9 @@
               <div class="text-sm font-semibold text-slate-800 whitespace-pre-line">
                 <span class="text-emerald-700 font-bold mr-1">${idx + 1}.</span>${escapeHtml(q.question)}
               </div>
+              ${q.image && isSafeImageSrc(q.image)
+                ? `<img src="${escapeHtml(q.image)}" alt="Gambar soal" class="mt-2 max-h-48 rounded-xl border border-slate-200 object-contain bg-slate-50" />`
+                : ''}
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2 text-xs text-slate-600">
                 <div class="${q.answer === 'A' ? 'font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded' : 'px-2 py-1'}">A. ${escapeHtml(q.optA)}</div>
                 <div class="${q.answer === 'B' ? 'font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded' : 'px-2 py-1'}">B. ${escapeHtml(q.optB)}</div>
@@ -1497,15 +1473,9 @@
         showToast('Belum ada soal di mapel ini untuk dipreview.', 'error');
         return;
       }
-      startExam(
-        { username: 'preview', name: 'Mode Preview Admin', className: 'SIMULASI' },
-        activeAdminMapel,
-        list,
-        true
-      );
+      startExam({ username: 'preview', name: 'Mode Preview Admin', className: 'SIMULASI' }, activeAdminMapel, list, true);
     }
 
-    // --- IMPORT WORD (.DOCX) ---
     function fillWordExample() {
       document.getElementById('word-import-textarea').value =
 `1. Ibukota Provinsi Jawa Barat adalah...
@@ -1537,10 +1507,7 @@ Kunci: C`;
             document.getElementById('word-import-textarea').value = result.value.trim();
             showToast('Teks dari Word berhasil diekstrak! Silakan periksa lalu klik Proses & Simpan.', 'info');
           })
-          .catch(err => {
-            console.error(err);
-            showToast('Gagal membaca file .docx. Pastikan format file valid.', 'error');
-          });
+          .catch(() => showToast('Gagal membaca file .docx. Pastikan format file valid.', 'error'));
       };
       reader.readAsArrayBuffer(file);
     }
@@ -1566,6 +1533,7 @@ Kunci: C`;
             id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             mapel: activeAdminMapel,
             question: cur.question.trim(),
+            image: '',
             optA: cur.optA || '-',
             optB: cur.optB || '-',
             optC: cur.optC || '-',
@@ -1580,19 +1548,13 @@ Kunci: C`;
         const optMatch = line.match(/^([A-D])[.)]\s+(.*)$/i);
         const numMatch = line.match(/^\d+[.)]\s+(.*)$/);
 
-        if (keyMatch && cur) {
-          cur.answer = keyMatch[1].toUpperCase();
-        } else if (optMatch && cur) {
-          const letter = optMatch[1].toUpperCase();
-          cur['opt' + letter] = optMatch[2].trim();
-        } else if (numMatch) {
+        if (keyMatch && cur) cur.answer = keyMatch[1].toUpperCase();
+        else if (optMatch && cur) cur['opt' + optMatch[1].toUpperCase()] = optMatch[2].trim();
+        else if (numMatch) {
           pushCurrent();
           cur = { question: numMatch[1].trim(), optA: '', optB: '', optC: '', optD: '', answer: 'A' };
-        } else if (cur) {
-          cur.question += ' ' + line;
-        } else {
-          cur = { question: line, optA: '', optB: '', optC: '', optD: '', answer: 'A' };
-        }
+        } else if (cur) cur.question += ' ' + line;
+        else cur = { question: line, optA: '', optB: '', optC: '', optD: '', answer: 'A' };
       }
       pushCurrent();
 
@@ -1613,7 +1575,6 @@ Kunci: C`;
       showToast(`${parsed.length} soal berhasil disimpan ke bank soal ${activeAdminMapel}!`, 'success');
     }
 
-    // --- BAGIKAN LINK UJIAN & QR CODE ---
     function getExamUrl(mapelName) {
       const base = window.location.origin + window.location.pathname;
       return `${base}?mapel=${encodeURIComponent(mapelName)}`;
@@ -1680,13 +1641,10 @@ Kunci: C`;
       });
       setTimeout(() => {
         const target = document.getElementById('qrcode-canvas');
-        if (target && typeof QRCode !== 'undefined') {
-          new QRCode(target, { text: url, width: 200, height: 200 });
-        }
+        if (target && typeof QRCode !== 'undefined') new QRCode(target, { text: url, width: 200, height: 200 });
       }, 50);
     }
 
-    // --- REKAP NILAI ---
     function renderAdminScores() {
       const tbody = document.getElementById('admin-scores-tbody');
       if (!tbody) return;
@@ -1740,7 +1698,6 @@ Kunci: C`;
       URL.revokeObjectURL(url);
     }
 
-    // --- PENGATURAN SERVER ---
     async function saveAndTestGasUrl() {
       const url = document.getElementById('setting-gas-url').value.trim();
       appData.settings.gasUrl = url;
@@ -1781,7 +1738,6 @@ Kunci: C`;
       showToast('Data berhasil direset ke bawaan demo.', 'info');
     }
 
-    // Jalankan saat halaman selesai dimuat
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
